@@ -337,10 +337,28 @@ def start_api(config):
 
 		from modules.services.mirror_manager import mirror_manager
 		
-		return {
-			"ok": True,
-			"data": mirror_manager.status()
-		}
+		try:
+
+			data = mirror_manager.status()
+
+			return {
+				"ok": True,
+				"data": data
+			}
+
+		except Exception as e:
+
+			logger.exception(
+				"[MIRROR] Error consultando estado de conexiones"
+			)
+
+			return JSONResponse(
+				status_code=500,
+				content={
+					"ok": False,
+					"msg": "Error consultando estado de mirrors"
+				}
+			)
 
 
 	@app.post("/auth/refresh")
