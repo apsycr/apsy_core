@@ -7,5 +7,6 @@ pyyaml
 apscheduler
 mysql-connector-python
 cryptography
+python-multipart
 mariadb
 PyJWT

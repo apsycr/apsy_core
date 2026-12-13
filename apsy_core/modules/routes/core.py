@@ -37,6 +37,7 @@ def core_api(request: Request, data: dict):
             return {"error": "fn requerido"}
 
         debug_trace.append(f"FN: {fn}")
+        debug_trace.append(f"PARAMETROS: {params}")
 
         # 🔐 PERMISOS
         #debug_trace.append("Validando permisos")

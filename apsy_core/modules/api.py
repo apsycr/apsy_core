@@ -7,7 +7,7 @@ import uvicorn
 import logging
 import secrets
 
-from modules.routes import auth, site, sync, proc, core, internal, device, gateway, oauth, provision, mail, install, releases
+from modules.routes import auth, site, sync, proc, core, internal, device, gateway, oauth, provision, mail, install, releases, register
 from modules.ws.router import router as ws_router
 from modules.db import ejecutar_api, ejecutar
 from modules.services import push_watchdog
@@ -49,7 +49,7 @@ def start_api(config):
 			"https://apsycr.com",
 			"https://www.apsycr.com",
 		],
-		allow_origin_regex=r"https?://(127\.0\.0\.1|localhost)(:\d+)?",
+		allow_origin_regex=r"https?://(127\.0\.0\.1|localhost|[a-zA-Z0-9-]+\.local)(:\d+)?",
 		allow_credentials=True,
 		allow_methods=["*"],
 		allow_headers=["*"],
@@ -128,7 +128,8 @@ def start_api(config):
 			"/provision/",
 			"/download/",
 			"/install/status",
-			"/releases/"
+			"/releases/",
+			"/register/"
 		]
 
 		if any(path.startswith(p) for p in public_paths):
@@ -295,6 +296,7 @@ def start_api(config):
 	app.include_router(provision.router, prefix=API_PREFIX)
 	app.include_router(mail.router, prefix=API_PREFIX)
 	app.include_router(releases.router, prefix=API_PREFIX)
+	app.include_router(register.router, prefix=API_PREFIX)
 	app.include_router(device.router)
 
 	# =====================================
@@ -328,6 +330,16 @@ def start_api(config):
 			"version": "1.0.0",
 			"empresa": "APSYCR",
 			"timezone": "-06:00"
+		}
+
+	@app.get("/mirror/status")
+	async def mirror_status():
+
+		from modules.services.mirror_manager import mirror_manager
+		
+		return {
+			"ok": True,
+			"data": mirror_manager.status()
 		}
 
 

@@ -137,12 +137,12 @@ def resolve_safe_value(value, context):
 # 🧾 CONTEXT MANAGER (opcional)
 # =========================
 @contextmanager
-def get_db():
+def get_db(db='db'):
     conn = None
     cur = None
 
     try:
-        conn = get_connection()
+        conn = get_connection(db)
         cur = conn.cursor(dictionary=True)
         yield cur
         conn.commit()

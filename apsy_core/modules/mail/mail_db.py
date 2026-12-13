@@ -7,58 +7,58 @@ from modules.db import ejecutar_api
 class MailDB:
 
 	def save_smtp(self,idtenant,
-            host,
-            puerto,
-            seguridad,
-            usuario,
-            password,
-            auth_type,
-            remitente_nombre,
-            uso):
+			host,
+			puerto,
+			seguridad,
+			usuario,
+			password,
+			auth_type,
+			remitente_nombre,
+			uso):
 
 		ejecutar_api(
 		"""
-        INSERT INTO smtp_sucursales (
+		INSERT INTO smtp_sucursales (
 
-            idtenant,
-            host,
-            puerto,
-            seguridad,
-            usuario,
-            password,
-            auth_type,
-            remitente_nombre,
-            uso,
-            estado
+			idtenant,
+			host,
+			puerto,
+			seguridad,
+			usuario,
+			password,
+			auth_type,
+			remitente_nombre,
+			uso,
+			estado
 
-        ) VALUES (
+		) VALUES (
 
-            %s,
-            %s,
-            %s,
-            %s,
-            %s,
-            %s,
-            %s,
-            %s,
-            %s,
-            1
+			%s,
+			%s,
+			%s,
+			%s,
+			%s,
+			%s,
+			%s,
+			%s,
+			%s,
+			1
 
-        )
-        """,
-        (
-            idtenant,
-            host,
-            puerto,
-            seguridad,
-            usuario,
-            password,
-            auth_type,
-            remitente_nombre,
-            uso
-        ),
-        'none'
-        )
+		)
+		""",
+		(
+			idtenant,
+			host,
+			puerto,
+			seguridad,
+			usuario,
+			password,
+			auth_type,
+			remitente_nombre,
+			uso
+		),
+		'none'
+		)
 
 	def update_refresh(self,vid, access_token, token_expira):
 		ejecutar_api("""
@@ -76,49 +76,49 @@ class MailDB:
 
 	def get_account(self, idtenant=0):
 
-	    cuenta = ejecutar_api(
-	        """
-	        SELECT
-	            id,
-	            provider,
-	            correo,
-	            access_token,
-	            refresh_token,
-	            token_expira,
-	            oauth_uid
-	        FROM oauth_sucursales
-	        WHERE idtenant = %s
-	        AND (uso = 'SEND' OR uso = 'BOTH')
-	        AND estado = 1
-	        LIMIT 1
-	        """,
-	        (idtenant,),
-	        "one"
-	    )
+		cuenta = ejecutar_api(
+			"""
+			SELECT
+				id,
+				provider,
+				correo,
+				access_token,
+				refresh_token,
+				token_expira,
+				oauth_uid
+			FROM oauth_sucursales
+			WHERE idtenant = %s
+			AND (uso = 'SEND' OR uso = 'BOTH')
+			AND estado = 1
+			LIMIT 1
+			""",
+			(idtenant,),
+			"one"
+		)
 
-	    if cuenta:
-	        return cuenta
+		if cuenta:
+			return cuenta
 
-	    return ejecutar_api(
-	        """
-	        SELECT
-	            id,
-	            'smtp' AS provider,
-	            host,
-	            puerto,
-	            seguridad,
-	            usuario,
-	            password,
-	            auth_type,
-	            remitente_nombre
-	        FROM smtp_sucursales
-	        WHERE idtenant = %s
-	        AND estado = 1
-	        LIMIT 1
-	        """,
-	        (idtenant,),
-	        "one"
-	    )
+		return ejecutar_api(
+			"""
+			SELECT
+				id,
+				'smtp' AS provider,
+				host,
+				puerto,
+				seguridad,
+				usuario,
+				password,
+				auth_type,
+				remitente_nombre
+			FROM smtp_sucursales
+			WHERE idtenant = %s
+			AND estado = 1
+			LIMIT 1
+			""",
+			(idtenant,),
+			"one"
+		)
 
 	# ==========================================
 	# GENERATE CODE
@@ -135,14 +135,14 @@ class MailDB:
 		existe = ejecutar_api(
 			"""
 			SELECT
-			    codigo,
-			    fecha_expira
+				codigo,
+				fecha_expira
 			FROM mail_codes
 			WHERE
-			    correo = ?
-			    AND tipo= ?
-			    AND estado = 1
-			    AND fecha_expira > NOW()
+				correo = ?
+				AND tipo= ?
+				AND estado = 1
+				AND fecha_expira > NOW()
 			LIMIT 1
 			""",
 			(
@@ -152,14 +152,14 @@ class MailDB:
 			'one')
 
 		if not existe == None:
-			 return {
+			return {
 
-			    "codigo": existe["codigo"],
-			    "fecha_expira": existe["fecha_expira"],
-			    "nuevo": False
+				"codigo": existe["codigo"],
+				"fecha_expira": existe["fecha_expira"],
+				"nuevo": False
 
 			}
-
+		
 		codigo = str(
 			random.randint(
 				100000,
@@ -220,9 +220,9 @@ class MailDB:
 
 		return {
 
-		    "codigo": codigo,
-		    "fecha_expira": fecha_expira,
-		    "nuevo": True
+			"codigo": codigo,
+			"fecha_expira": fecha_expira,
+			"nuevo": True
 
 		}
 
