@@ -335,10 +335,8 @@ def start_api(config):
 	@app.get("/mirror/status")
 	async def mirror_status():
 
-		from modules.services.mirror_manager import mirror_manager
-		
 		try:
-
+			from modules.services.mirror_manager import mirror_manager
 			data = mirror_manager.status()
 
 			return {
